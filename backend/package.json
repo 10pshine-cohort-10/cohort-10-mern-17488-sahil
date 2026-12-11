@@ -1,0 +1,35 @@
+{
+  "name": "notes-app-backend",
+  "version": "1.0.0",
+  "description": "Backend API for the 10Pearls Shine Notes App",
+  "main": "src/server.js",
+  "scripts": {
+    "test": "mocha",
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "chai": "^6.3.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "mocha": "^12.0.3",
+    "nodemon": "^3.1.14",
+    "prettier": "^3.10.2",
+    "supertest": "^7.3.2"
+  }
+}
