@@ -15,5 +15,12 @@ export default [
       globals: globals.node,
     },
   },
+  {
+    files: ['**/*.cjs', '.sequelizerc'],
+    languageOptions: {
+      sourceType: 'commonjs',
+      globals: globals.node,
+    },
+  },
   prettier,
 ];
