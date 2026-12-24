@@ -16,7 +16,13 @@ cd backend
 npm ci
 ```
 
-Create a `.env` file using `.env.example` as a reference.
+### Database Setup
+
+The backend uses PostgreSQL with Sequelize.
+
+1. Install and start PostgreSQL.
+2. Create separate databases for development (`notes_app`) and testing (`notes_app_test`) using pgAdmin or psql.
+3. Copy `backend/.env.example` to `backend/.env` and enter your PostgreSQL credentials.
 
 ### Running the Application
 
@@ -32,7 +38,7 @@ The backend runs on `http://localhost:5000` by default.
 |---|---|
 | `npm start` | Start the server |
 | `npm run dev` | Start the development server |
-| `npm test` | Run backend tests |
+| `npm test` | Run the health endpoint test |
 | `npm run lint` | Check code quality |
 | `npm run lint:fix` | Fix supported linting issues |
 | `npm run format` | Format source code |
@@ -43,3 +49,39 @@ The backend runs on `http://localhost:5000` by default.
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/health` | Check backend availability |
+
+### Database Commands
+
+Run these commands from the backend directory with PostgreSQL running.
+
+| Command | Description |
+|---|---|
+| `npm run db:migrate` | Run pending migrations |
+| `npm run db:migrate:undo` | Undo the last migration |
+| `npm run db:migrate:status` | Check migration status |
+| `npm run db:migrate:test` | Run migrations on the test database |
+| `npm run test:db` | Test the database connection |
+| `npm run test:all` | Run all backend tests |
+
+## Frontend Setup
+
+### Installation
+
+```bash
+cd frontend
+npm ci
+```
+
+### Development
+
+```bash
+npm run dev
+```
+
+Open the local URL printed by Vite.
+
+### Testing
+
+```bash
+npm test
+```
