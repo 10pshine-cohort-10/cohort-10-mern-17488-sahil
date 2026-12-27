@@ -4,7 +4,7 @@
   "description": "Backend API for the 10Pearls Shine Notes App",
   "main": "src/server.js",
   "scripts": {
-    "test": "mocha test/health.test.js",
+    "test": "mocha test/health.test.js test/errorHandler.test.js",
     "test:db": "mocha test/database.test.js",
     "test:all": "mocha",
     "db:migrate": "sequelize-cli db:migrate",
