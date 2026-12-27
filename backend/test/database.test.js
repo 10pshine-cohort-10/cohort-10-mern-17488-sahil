@@ -13,6 +13,6 @@ describe('Database connection', () => {
   it('should connect to the test database', async () => {
     await sequelize.authenticate();
     const [result] = await sequelize.query('SELECT current_database() AS name');
-    expect(result[0].name).to.equal(process.env.DB_TEST_NAME);
+    expect(result[0].name).to.equal(config.test.database);
   });
 });
