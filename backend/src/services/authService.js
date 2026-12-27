@@ -4,6 +4,24 @@ import AppError from '../errors/AppError.js';
 import userRepository from '../repositories/userRepository.js';
 
 const SALT_ROUNDS = 10;
+const DEFAULT_JWT_EXPIRES_IN = '1d';
+
+const DURATION_MS = {
+  s: 1000,
+  m: 60 * 1000,
+  h: 60 * 60 * 1000,
+  d: 24 * 60 * 60 * 1000,
+};
+
+function getTokenLifetime() {
+  const expiresIn = process.env.JWT_EXPIRES_IN?.trim() || DEFAULT_JWT_EXPIRES_IN;
+  const match = /^(\d+)([smhd])$/.exec(expiresIn);
+  const maxAgeMs = match
+    ? Number(match[1]) * DURATION_MS[match[2]]
+    : DURATION_MS.d;
+
+  return { expiresIn, maxAgeMs };
+}
 
 function toPublicUser(user) {
   return {
@@ -15,9 +33,9 @@ function toPublicUser(user) {
   };
 }
 
-function createToken(userId) {
+function createToken(userId, expiresIn) {
   return jwt.sign({ sub: userId }, process.env.JWT_SECRET, {
-    expiresIn: process.env.JWT_EXPIRES_IN || '1d',
+    expiresIn,
   });
 }
 
@@ -59,8 +77,9 @@ async function login({ email, password }) {
     throw new AppError('Invalid email or password', 401, 'INVALID_CREDENTIALS');
   }
 
-  const token = createToken(user.id);
-  return { user: toPublicUser(user), token };
+  const { expiresIn, maxAgeMs } = getTokenLifetime();
+  const token = createToken(user.id, expiresIn);
+  return { user: toPublicUser(user), token, maxAgeMs };
 }
 
 async function getCurrentUser(userId) {

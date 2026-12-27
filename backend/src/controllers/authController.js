@@ -1,12 +1,12 @@
 import authService from '../services/authService.js';
 import { AUTH_COOKIE_NAME } from '../middlewares/authMiddleware.js';
 
-function getCookieOptions() {
+function getCookieOptions(maxAge) {
   return {
     httpOnly: true,
     sameSite: 'lax',
     secure: process.env.NODE_ENV === 'production',
-    maxAge: 24 * 60 * 60 * 1000,
+    maxAge,
   };
 }
 
@@ -21,9 +21,9 @@ async function register(req, res) {
 }
 
 async function login(req, res) {
-  const { user, token } = await authService.login(req.body);
+  const { user, token, maxAgeMs } = await authService.login(req.body);
 
-  res.cookie(AUTH_COOKIE_NAME, token, getCookieOptions());
+  res.cookie(AUTH_COOKIE_NAME, token, getCookieOptions(maxAgeMs));
 
   res.status(200).json({
     success: true,
