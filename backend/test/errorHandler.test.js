@@ -60,6 +60,22 @@ describe('Error handling and request logging', () => {
     });
   });
 
+  it('should return 415 JSON for unsupported charset', async () => {
+    const response = await request(app)
+      .post('/api/health')
+      .set('Content-Type', 'application/json; charset=iso-8859-1')
+      .send('{}');
+
+    expect(response.status).to.equal(415);
+    expect(response.body).to.deep.equal({
+      success: false,
+      error: {
+        code: 'UNSUPPORTED_ENCODING',
+        message: 'Unsupported content encoding or charset',
+      },
+    });
+  });
+
   it('should handle AppError with its status code and error code', async () => {
     const testApp = express();
     testApp.get('/app-error', () => {

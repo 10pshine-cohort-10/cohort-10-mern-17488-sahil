@@ -22,6 +22,13 @@ function errorHandler(err, req, res, next) {
     statusCode = 413;
     code = 'PAYLOAD_TOO_LARGE';
     message = 'Request payload is too large';
+  } else if (
+    err.type === 'charset.unsupported' ||
+    err.type === 'encoding.unsupported'
+  ) {
+    statusCode = 415;
+    code = 'UNSUPPORTED_ENCODING';
+    message = 'Unsupported content encoding or charset';
   }
 
   const logPayload = {
