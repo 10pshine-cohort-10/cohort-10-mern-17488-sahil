@@ -1,9 +1,5 @@
 require('dotenv/config');
 
-if (process.env.DB_TEST_NAME && process.env.DB_TEST_NAME === process.env.DB_NAME) {
-  throw new Error('DB_TEST_NAME must be different from DB_NAME');
-}
-
 const config = {
   username: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
@@ -16,8 +12,16 @@ const config = {
 
 module.exports = {
   development: config,
-  test: {
-    ...config,
-    database: process.env.DB_TEST_NAME,
+  production: config,
+  get test() {
+    const database = process.env.DB_TEST_NAME?.trim();
+    if (!database) {
+      throw new Error('DB_TEST_NAME is required');
+    }
+    if (database === config.database) {
+      throw new Error('DB_TEST_NAME must be different from DB_NAME');
+    }
+
+    return { ...config, database };
   },
 };
