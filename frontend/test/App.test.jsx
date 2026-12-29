@@ -2,8 +2,12 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
 import App from '../src/App';
+import * as authService from '../src/services/authService';
+
+jest.mock('../src/services/authService');
 
 function renderApp(path = '/') {
+  authService.getCurrentUser.mockRejectedValue(new Error('Unauthorized'));
   return render(
     <MemoryRouter initialEntries={[path]}>
       <App />
@@ -22,9 +26,11 @@ describe('App routing', () => {
     expect(screen.getByRole('heading', { name: 'Sign up' })).toBeInTheDocument();
   });
 
-  it('renders the dashboard page', () => {
+  it('redirects dashboard to login when signed out', async () => {
     renderApp('/dashboard');
-    expect(screen.getByRole('heading', { name: 'My Notes' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'Log in' }),
+    ).toBeInTheDocument();
   });
 
   it('shows a 404 for unknown routes', () => {
