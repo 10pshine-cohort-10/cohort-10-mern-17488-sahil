@@ -22,7 +22,7 @@ The backend uses PostgreSQL with Sequelize.
 
 1. Install and start PostgreSQL.
 2. Create separate databases for development (`notes_app`) and testing (`notes_app_test`) using pgAdmin or psql.
-3. Copy `backend/.env.example` to `backend/.env` and enter your PostgreSQL credentials.
+3. Copy `backend/.env.example` to `backend/.env`, enter your PostgreSQL credentials, and replace `JWT_SECRET` with your own secret value.
 
 ### Running the Application
 

@@ -16,11 +16,14 @@ const DURATION_MS = {
 function getTokenLifetime() {
   const expiresIn = process.env.JWT_EXPIRES_IN?.trim() || DEFAULT_JWT_EXPIRES_IN;
   const match = /^(\d+)([smhd])$/.exec(expiresIn);
-  const maxAgeMs = match
-    ? Number(match[1]) * DURATION_MS[match[2]]
-    : DURATION_MS.d;
+  if (!match) {
+    return { expiresIn: DEFAULT_JWT_EXPIRES_IN, maxAgeMs: DURATION_MS.d };
+  }
 
-  return { expiresIn, maxAgeMs };
+  return {
+    expiresIn,
+    maxAgeMs: Number(match[1]) * DURATION_MS[match[2]],
+  };
 }
 
 function toPublicUser(user) {

@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import {
   getCurrentUser,
   loginUser,
@@ -11,14 +11,19 @@ const AuthContext = createContext(null);
 function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const authChangedRef = useRef(false);
 
   useEffect(() => {
     async function loadUser() {
       try {
         const result = await getCurrentUser();
-        setUser(result.data);
+        if (!authChangedRef.current) {
+          setUser(result.data);
+        }
       } catch {
-        setUser(null);
+        if (!authChangedRef.current) {
+          setUser(null);
+        }
       } finally {
         setLoading(false);
       }
@@ -29,6 +34,7 @@ function AuthProvider({ children }) {
 
   async function login(credentials) {
     const result = await loginUser(credentials);
+    authChangedRef.current = true;
     setUser(result.data);
     return result.data;
   }
@@ -40,6 +46,7 @@ function AuthProvider({ children }) {
 
   async function logout() {
     await logoutUser();
+    authChangedRef.current = true;
     setUser(null);
   }
 
