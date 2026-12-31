@@ -4,7 +4,7 @@
   "description": "Backend API for the 10Pearls Shine Notes App",
   "main": "src/server.js",
   "scripts": {
-    "test": "mocha test/health.test.js",
+    "test": "mocha test/health.test.js test/errorHandler.test.js",
     "test:db": "mocha test/database.test.js",
     "test:all": "mocha",
     "db:migrate": "sequelize-cli db:migrate",
@@ -28,6 +28,8 @@
     "express": "^5.3.0",
     "pg": "^8.23.1",
     "pg-hstore": "^2.3.4",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
     "sequelize": "^6.37.8"
   },
   "devDependencies": {
@@ -38,6 +40,7 @@
     "globals": "^17.15.0",
     "mocha": "^12.0.3",
     "nodemon": "^3.1.14",
+    "pino-pretty": "^13.2.0",
     "prettier": "^3.10.2",
     "sequelize-cli": "^6.6.5",
     "supertest": "^7.3.2"

@@ -1,19 +1,20 @@
 import 'dotenv/config';
 import app from './app.js';
 import sequelize from './config/database.js';
+import logger from './utils/logger.js';
 
 const PORT = process.env.PORT || 5000;
 
 async function startServer() {
   try {
     await sequelize.authenticate();
-    console.log('Database connected successfully');
+    logger.info('Connected to PostgreSQL');
 
     app.listen(PORT, () => {
-      console.log(`Server is running on http://localhost:${PORT}`);
+      logger.info({ port: PORT }, 'Server started');
     });
   } catch (error) {
-    console.error('Failed to start server:', error.message);
+    logger.fatal({ error: error.message }, 'Failed to start server');
     process.exit(1);
   }
 }
