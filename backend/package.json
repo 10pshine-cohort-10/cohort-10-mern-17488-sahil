@@ -4,7 +4,7 @@
   "description": "Backend API for the 10Pearls Shine Notes App",
   "main": "src/server.js",
   "scripts": {
-    "test": "mocha test/health.test.js test/errorHandler.test.js",
+    "test": "mocha test/health.test.js test/errorHandler.test.js test/auth.test.js",
     "test:db": "mocha test/database.test.js",
     "test:all": "mocha",
     "db:migrate": "sequelize-cli db:migrate",
@@ -23,14 +23,18 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
     "pg": "^8.23.1",
     "pg-hstore": "^2.3.4",
     "pino": "^10.4.0",
     "pino-http": "^11.0.0",
-    "sequelize": "^6.37.8"
+    "sequelize": "^6.37.8",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
