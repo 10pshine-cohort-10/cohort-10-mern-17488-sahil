@@ -43,3 +43,26 @@ The backend runs on `http://localhost:5000` by default.
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/health` | Check backend availability |
+
+## Frontend Setup
+
+### Installation
+
+```bash
+cd frontend
+npm ci
+```
+
+### Development
+
+```bash
+npm run dev
+```
+
+Open the local URL printed by Vite.
+
+### Testing
+
+```bash
+npm test
+```
