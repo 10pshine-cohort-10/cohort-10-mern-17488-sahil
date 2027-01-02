@@ -2,6 +2,12 @@ import { z } from 'zod';
 
 const MAX_CONTENT_BYTES = 50 * 1024;
 const MAX_DEPTH = 20;
+const MAX_VALUE_DEPTH = 64;
+const LONE_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/;
+
+function hasUnstorableChars(value) {
+  return value.includes('\u0000') || LONE_SURROGATE.test(value);
+}
 
 const ALLOWED_NODE_TYPES = new Set([
   'paragraph',
@@ -56,6 +62,21 @@ function isValidNode(node, depth = 0) {
   return true;
 }
 
+function isStorable(value, depth = 0) {
+  if (typeof value === 'string') {
+    return !hasUnstorableChars(value);
+  }
+  if (value === null || typeof value !== 'object') {
+    return true;
+  }
+  if (depth > MAX_VALUE_DEPTH) {
+    return false;
+  }
+  return Object.entries(value).every(
+    ([key, nested]) => !hasUnstorableChars(key) && isStorable(nested, depth + 1),
+  );
+}
+
 function isValidDocument(doc) {
   if (!isPlainObject(doc) || doc.type !== 'doc') {
     return false;
@@ -69,6 +90,10 @@ function isValidDocument(doc) {
     return false;
   }
 
+  if (!isStorable(doc)) {
+    return false;
+  }
+
   return Buffer.byteLength(JSON.stringify(doc), 'utf8') <= MAX_CONTENT_BYTES;
 }
 
@@ -76,7 +101,8 @@ const titleSchema = z
   .string()
   .trim()
   .min(1, 'Title is required')
-  .max(255, 'Title must be at most 255 characters');
+  .max(255, 'Title must be at most 255 characters')
+  .refine((title) => !hasUnstorableChars(title), 'Title contains unsupported characters');
 
 const contentSchema = z.custom(isValidDocument, {
   message: 'Invalid or oversized note content',

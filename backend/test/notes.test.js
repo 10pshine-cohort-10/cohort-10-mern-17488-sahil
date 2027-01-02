@@ -167,6 +167,53 @@ describe('Notes endpoints', () => {
       });
     expect(oversized.status).to.equal(400);
     expect(oversized.body.error.code).to.equal('VALIDATION_ERROR');
+
+    let deeplyNested = 'leaf';
+    for (let i = 0; i < 80; i += 1) {
+      deeplyNested = [deeplyNested];
+    }
+    const tooDeepAttrs = await request(app)
+      .post('/api/notes')
+      .set('Cookie', cookie)
+      .send({
+        title: 'Deep attrs',
+        content: { type: 'doc', attrs: deeplyNested, content: [] },
+      });
+    expect(tooDeepAttrs.status).to.equal(400);
+    expect(tooDeepAttrs.body.error.code).to.equal('VALIDATION_ERROR');
+
+    const nulTitle = await request(app)
+      .post('/api/notes')
+      .set('Cookie', cookie)
+      .send({ title: 'Bad\u0000title', content: SAMPLE_DOC });
+    expect(nulTitle.status).to.equal(400);
+    expect(nulTitle.body.error.code).to.equal('VALIDATION_ERROR');
+
+    const nulContent = await request(app)
+      .post('/api/notes')
+      .set('Cookie', cookie)
+      .send({
+        title: 'Bad content',
+        content: {
+          type: 'doc',
+          content: [{ type: 'paragraph', content: [{ type: 'text', text: 'a\u0000b' }] }],
+        },
+      });
+    expect(nulContent.status).to.equal(400);
+    expect(nulContent.body.error.code).to.equal('VALIDATION_ERROR');
+
+    const loneSurrogate = await request(app)
+      .post('/api/notes')
+      .set('Cookie', cookie)
+      .send({
+        title: 'Bad surrogate',
+        content: {
+          type: 'doc',
+          content: [{ type: 'paragraph', content: [{ type: 'text', text: '\uD800' }] }],
+        },
+      });
+    expect(loneSurrogate.status).to.equal(400);
+    expect(loneSurrogate.body.error.code).to.equal('VALIDATION_ERROR');
   });
 
   it('rejects invalid note IDs', async () => {
